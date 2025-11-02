@@ -3,6 +3,7 @@ package com.app.thepunjabifeast.presentation.components
 import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
+import kotlin.math.min
 
 val gradientColors: Brush
     get() = Brush.verticalGradient(
@@ -49,6 +50,12 @@ val CenterCurveRectangleShape = GenericShape { size, _ ->
 
 }
 
+val DiagonalTopShape = GenericShape { size, _ ->
+        lineTo(0f, size.height)
+        lineTo(size.width, size.height)
+        lineTo(size.width, size.height / 2.5f)
+        close()
+}
 val BottomOutCurveShape = GenericShape { size, _ ->
     val width = size.width // Canvas width
     val height = size.height // Canvas height

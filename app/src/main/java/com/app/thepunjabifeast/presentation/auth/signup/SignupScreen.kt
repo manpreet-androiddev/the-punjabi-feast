@@ -1,4 +1,4 @@
-package com.app.thepunjabifeast.presentation.auth
+package com.app.thepunjabifeast.presentation.auth.signup
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource

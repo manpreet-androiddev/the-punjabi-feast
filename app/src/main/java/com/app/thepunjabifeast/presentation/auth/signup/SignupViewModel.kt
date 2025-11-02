@@ -1,4 +1,4 @@
-package com.app.thepunjabifeast.presentation.auth
+package com.app.thepunjabifeast.presentation.auth.signup
 
 import android.app.Application
 import android.util.Log

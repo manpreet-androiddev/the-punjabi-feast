@@ -32,7 +32,7 @@ android {
         applicationId = "com.app.thepunjabifeast"
         manifestPlaceholders["app_name"] = "The Punjabi Feast"
         manifestPlaceholders["api_url"] = "https://api.example.com"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
@@ -122,6 +122,10 @@ android {
         compose = true
         buildConfig = true
     }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.5.3"
+    }
 }
 
 //Filter variants
@@ -161,6 +165,7 @@ dependencies {
     implementation(libs.room)
     implementation(libs.androidx.graphics.shapes)
     implementation(libs.material)
+    implementation(libs.androidx.material3.window.size.class1.android)
     // implementation(libs.play.services.auth)
     ksp(libs.room.ksp)
     //work manager
@@ -177,6 +182,9 @@ dependencies {
 
     //lottie
     implementation(libs.lottie)
+
+    //constraintlayout
+    implementation(libs.androidx.constraintlayout)
 
     // firebase
     implementation(platform(libs.firebase.bom))
@@ -195,6 +203,9 @@ dependencies {
 
     //timber
     implementation(libs.jakewharton.timber)
+
+    //country code
+    implementation(libs.country.code.picker)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

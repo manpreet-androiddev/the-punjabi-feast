@@ -20,6 +20,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.app.thepunjabifeast.presentation.biometric.BiometricPromptManager.*
+import kotlinx.serialization.Serializable
+
+@Serializable
+object FingerBiometric
 
 @Composable
 fun FingerBiometric(modifier: Modifier = Modifier, promptManager: BiometricPromptManager) {

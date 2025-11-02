@@ -1,4 +1,4 @@
-package com.app.thepunjabifeast.presentation.auth
+package com.app.thepunjabifeast.presentation.auth.login
 
 import android.app.Activity
 import androidx.compose.foundation.Image
@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
-import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.maxLength
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
@@ -57,6 +56,7 @@ import com.app.thepunjabifeast.ui.theme.ThePunjabiFeastTheme
 import com.app.thepunjabifeast.ui.theme.primaryContainerLight
 import com.app.thepunjabifeast.ui.theme.primaryLight
 import com.app.thepunjabifeast.presentation.components.AppButton
+import com.app.thepunjabifeast.presentation.components.AppDialog
 import com.app.thepunjabifeast.presentation.components.EditTextField
 import com.app.thepunjabifeast.presentation.components.SecurePasswordEditField
 
@@ -64,9 +64,10 @@ import com.app.thepunjabifeast.presentation.components.SecurePasswordEditField
 fun LoginScreen(
     openHomeScreen: () -> Unit,
     openForgotScreen: () -> Unit,
+    openPhoneVerification: () -> Unit,
     showErrorSnackBar: (ErrorMessage) -> Unit,
     activity: Activity? = null,
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
     loginViewModel: LoginViewModel = hiltViewModel()
 ) {
     Column(
@@ -85,7 +86,7 @@ fun LoginScreen(
             inputTransformation = InputTransformation,
             value = loginViewModel.emailState,
             readOnly = false,
-            outputTransformation = OutputTransformation {}
+            outputTransformation = {}
         )
 
         SecurePasswordEditField(
@@ -100,12 +101,14 @@ fun LoginScreen(
             ),
         )
 
-        RememberAndForgotPassword(openForgotScreen)
+        RememberAndForgotPassword( openForgotScreen )
 
         AppButton(
             R.string.login,
             onClick = {
-                loginViewModel.firebaseSignIn(showErrorSnackBar)
+              // loginViewModel.firebaseSignIn(showErrorSnackBar)
+                openHomeScreen()
+                 // openPhoneVerification()
             },
             isEnable = loginViewModel.isFormValid(),
             modifier = Modifier
@@ -134,9 +137,10 @@ fun LoginScreen(
 }
 
 @Composable
-fun RememberAndForgotPassword(openForgotScreen: () -> Unit) {
+fun RememberAndForgotPassword( openForgotScreen: () -> Unit ) {
 
     var checked by remember { mutableStateOf(true) }
+    var showDialog by remember { mutableStateOf(false) }
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -152,7 +156,7 @@ fun RememberAndForgotPassword(openForgotScreen: () -> Unit) {
         ) {
             Checkbox(
                 checked = checked,
-                onCheckedChange = { checked = it },
+                onCheckedChange = { showDialog = true },
                 colors = CheckboxDefaults.colors(
                     checkedColor = primaryLight,
                     uncheckedColor = primaryContainerLight,
@@ -184,6 +188,17 @@ fun RememberAndForgotPassword(openForgotScreen: () -> Unit) {
                 }
         )
     }
+
+    if(showDialog) {
+        AppDialog(
+            onDismissRequest = { showDialog = false },
+            onConfirmation = { showDialog = false },
+            dialogTitle = R.string.enable_location_title,
+            dialogText = R.string.enable_location_desc,
+            icon = R.drawable.ic_map,
+            confirmText = R.string.enable_location_button,
+        )
+    }
 }
 
 @Composable
@@ -205,7 +220,7 @@ fun SocialLogin(
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
         )
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(dimensionResource(R.dimen.padding_medium)))
 
         Text(
             text = stringResource(R.string.continue_with),
@@ -214,7 +229,7 @@ fun SocialLogin(
             color = Color.Black
         )
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(dimensionResource(R.dimen.padding_medium)))
 
         HorizontalDivider(
             modifier = Modifier
@@ -266,6 +281,7 @@ fun LoginScreenPreview() {
             modifier = Modifier.fillMaxSize(),
             openHomeScreen = {},
             openForgotScreen = {},
+            openPhoneVerification = {},
             showErrorSnackBar = {},
             activity = fakeActivity,
         )

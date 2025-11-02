@@ -35,11 +35,16 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.app.thepunjabifeast.presentation.components.gradientColors
 import com.app.thepunjabifeast.R
 import com.app.thepunjabifeast.data.model.AppUiState
 import com.app.thepunjabifeast.data.model.ErrorMessage
+import com.app.thepunjabifeast.presentation.auth.login.LoginScreen
+import com.app.thepunjabifeast.presentation.auth.login.LoginViewModel
+import com.app.thepunjabifeast.presentation.auth.signup.SignupScreen
+import com.app.thepunjabifeast.presentation.auth.signup.SignupViewModel
 import com.app.thepunjabifeast.presentation.components.AppImage
 import com.app.thepunjabifeast.ui.theme.primaryLight
 import com.app.thepunjabifeast.presentation.components.LoadingScreen
@@ -54,10 +59,11 @@ object AuthRoute
 fun LoginSignup(
     openHomeScreen: () -> Unit,
     openForgotScreen: () -> Unit,
+    openPhoneVerification: () -> Unit,
     showErrorSnackBar: (ErrorMessage) -> Unit,
     activity: Activity,
-    loginViewModel: LoginViewModel,
-    sinUpViewModel: SignupViewModel,
+    loginViewModel: LoginViewModel = hiltViewModel(),
+    sinUpViewModel: SignupViewModel = hiltViewModel(),
     modifier: Modifier = Modifier
 ) {
 
@@ -113,6 +119,7 @@ fun LoginSignup(
                             LoginScreen(
                                 openHomeScreen = openHomeScreen,
                                 openForgotScreen = openForgotScreen,
+                                openPhoneVerification = openPhoneVerification,
                                 showErrorSnackBar = showErrorSnackBar,
                                 activity = activity,
                                 modifier = Modifier,
@@ -142,7 +149,7 @@ fun LoginSignup(
 
         is AppUiState.Success -> {
             val data = (currentUiState as AppUiState.Success).data
-            Text("Login: $data")
+
         }
 
         is AppUiState.Failure -> {

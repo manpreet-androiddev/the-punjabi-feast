@@ -1,4 +1,4 @@
-package com.app.thepunjabifeast.presentation.auth
+package com.app.thepunjabifeast.presentation.auth.forgot_password
 
 import android.app.Application
 import androidx.compose.foundation.text.input.TextFieldState
@@ -24,10 +24,17 @@ class ForgotViewModel @Inject constructor(
 ): BaseViewModel<ApiResult>(networkStatusHelper, applicationContext) {
 
     val email = TextFieldState()
+    val phoneNumber = TextFieldState()
 
     val isValidEmail by derivedStateOf {
         if (email.text.toString().isNotEmpty()) {
             validationHelper.isValidEmail(email.text.toString())
+        } else false
+    }
+
+    val isValidPhoneNumber by derivedStateOf {
+        if (phoneNumber.text.toString().isNotEmpty()) {
+            validationHelper.isValidPhoneNumber(phoneNumber.text.toString())
         } else false
     }
 

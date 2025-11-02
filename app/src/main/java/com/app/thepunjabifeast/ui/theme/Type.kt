@@ -46,9 +46,10 @@ val Satisfy = FontFamily(
 val Typography = Typography(
     displayLarge = TextStyle(
         fontFamily = AlmendraDisplay,
-        fontWeight = FontWeight.Normal,
-        fontSize = 30.sp,
+        fontWeight = FontWeight.Bold,
+        fontSize = 16.sp,
     ),
+
     displayMedium = TextStyle(
         fontFamily = Arizonia,
         fontWeight = FontWeight.Bold,
@@ -56,37 +57,18 @@ val Typography = Typography(
     ),
     displaySmall = TextStyle(
         fontFamily = Diplomata,
-        fontWeight = FontWeight.Bold,
-        fontSize = 20.sp
+        fontWeight = FontWeight.W500,
+        fontSize = 22.sp
     ),
-    labelLarge = TextStyle(
+    headlineMedium = TextStyle(
         fontFamily = JimNightshade,
-        fontWeight = FontWeight.Normal,
-        fontSize = 30.sp,
-    ),
-    labelMedium = TextStyle(
-        fontFamily = MySoul,
         fontWeight = FontWeight.Bold,
         fontSize = 20.sp,
     ),
-    labelSmall = TextStyle(
-        fontFamily = Satisfy,
-        fontWeight = FontWeight.Bold,
-        fontSize = 20.sp
-    ),
-    headlineMedium = TextStyle(
-        fontFamily = Cabin,
-        fontWeight = FontWeight.Bold,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
-    ),
     titleMedium = TextStyle(
-        fontFamily = Cabin,
-        fontWeight = FontWeight.Medium,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
+        fontFamily = AlmendraDisplay,
+        fontWeight = FontWeight.Bold,
+        fontSize = 20.sp,
     ),
     bodyMedium = TextStyle(
         fontFamily = Cabin,
@@ -95,5 +77,19 @@ val Typography = Typography(
         lineHeight = 24.sp,
         letterSpacing = 0.5.sp
     ),
-
+    labelLarge = TextStyle(
+        fontFamily = AlmendraDisplay,
+        fontWeight = FontWeight.Bold,
+        fontSize = 20.sp,
+    ),
+    labelMedium = TextStyle(
+        fontFamily = Cabin,
+        fontWeight = FontWeight.Normal,
+        fontSize = 16.sp,
+    ),
+    labelSmall = TextStyle(
+        fontFamily = Cabin,
+        fontWeight = FontWeight.W800,
+        fontSize = 12.sp
+    ),
 )

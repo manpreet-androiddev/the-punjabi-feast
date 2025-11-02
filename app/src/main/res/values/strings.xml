@@ -1,6 +1,8 @@
 <resources>
     <string name="app_name">The Punjabi Feast</string>
     <string name="google_web_client_id">444751116584-kuudro2qms4uct9nhdm6rtp1cqv7ig3e.apps.googleusercontent.com</string>
+    <string name="back_button">Back Button</string>
+
     <!-- Error -->
     <string name="generic_error">Something went wrong</string>
     <string name="invalid_email">Invalid email format</string>
@@ -51,5 +53,38 @@
     <string name="signIn_cancelled">Google sign-in cancelled</string>
 
     <!--forgot-->
-    <string name="send_link">Send Link</string>
+    <string name="send">Send</string>
+    <string name="send1">Select which contact detail should we use to reset you password.</string>
+    <string name="email_info">Please enter yor email address. You will receive a link to create a new password via email.</string>
+
+    <!--verify phone number-->
+    <string name="verify_phone">Verify your phone number</string>
+    <string name="next">Next</string>
+    <string name="clear">Clear Number</string>
+
+    <!--verify otp-->
+    <string name="verify_otp">Phone Verification</string>
+    <string name="enter_otp">We have sent you an SMS with code.\n Enter your OTP code here</string>
+    <string name="not_received_code">Dont\'t you received any code?</string>
+    <string name="resend_code_text">Resend a new code in </string>
+    <string name="verify">Verify</string>
+
+    <!--dialog-->
+    <string name="password_reset_title">Your password has been reset</string>
+    <string name="enable_location_title">Enable your location</string>
+    <string name="password_reset_desc">you\'ll shortly receive an email with a code to setup a new password.</string>
+    <string name="enable_location_desc">Please allow us to use your location to show your location on map.</string>
+    <string name="enable_location_button">Enable Location</string>
+    <string name="done">Done</string>
+
+    <!--home-->
+    <string name="user_location">user location</string>
+    <string name="recipe_price">$%1$d</string>
+    <string name="recipe_tag">%1$s Cuisine</string>
+    <string name="add_to_cart">Add to cart</string>
+    <string name="categories_title">Explore Categories</string>
+    <string name="popular_title">Today\'s Special</string>
+    <string name="trending_title">Trending</string>
+    <string name="rating_of_cuisine">rating of cuisine</string>
+    <string name="cuisine_rating">%1$s (%2$s)</string>
 </resources>

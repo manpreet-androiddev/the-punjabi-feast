@@ -1,7 +1,9 @@
-package com.app.thepunjabifeast.injection
+package com.app.thepunjabifeast.di
 
 import com.app.thepunjabifeast.data.repository.AuthRepository
 import com.app.thepunjabifeast.data.repository.AuthRepositoryImpl
+import com.app.thepunjabifeast.data.repository.HomeRepositoryImpl
+import com.app.thepunjabifeast.domain.repository.HomeRepository
 import com.app.thepunjabifeast.helpers.ValidationHelper
 import com.app.thepunjabifeast.helpers.ValidationHelperImpl
 import dagger.Binds
@@ -25,5 +27,4 @@ abstract class RepositoryModule {
     abstract fun provideValidationHelper(
         validationHelperImpl: ValidationHelperImpl
     ): ValidationHelper
-
 }
